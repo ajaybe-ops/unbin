@@ -13,6 +13,8 @@ hazard check, calibrated to your skill level and the tools you actually own.
 
 It would rather fix your dishwasher than sell you a new one.
 
+> The app inside calls itself **REPAIRNET**. The repo is named for the promise: unbin it.
+
 ![unbin — the case file on the left, one gated diagnostic step on the right](docs/assets/screenshot.jpg)
 
 ---
@@ -53,6 +55,9 @@ npm run dev          # http://localhost:3000
 
 That is enough to see everything: with no key the app runs in **demo mode**, and every reply says
 so.
+
+No local toolchain? Open the repo in a Codespace — `.devcontainer` installs the dependencies on
+create, so `npm run dev` is the only command left.
 
 For the real agent, copy `.env.example` to `.env.local`:
 
