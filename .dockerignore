@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.github
+coverage
+docs/assets
+*.md
+!README.md
+Dockerfile
+.dockerignore
+docker-compose.yml
+Makefile
+.env*
+!.env.example
