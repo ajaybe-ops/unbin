@@ -39,7 +39,11 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitest/*"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "@next/*"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-plugin-react-hooks"
         update-types: ["version-update:semver-major"]
       # The runtime floor is documented in .nvmrc and package.json engines.
       - dependency-name: "@types/node"

@@ -13,8 +13,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- Dependabot holds back major bumps of `next`, `react`, `vitest`, `eslint` and the Node base image.
-  Those are migrations with their own verification, tracked in #13, not automated PRs.
+- Dependabot holds back major bumps of `next`, `@next/*`, `react`, `vitest`, `eslint`,
+  `eslint-plugin-react-hooks` and the Node base image. Those are migrations with their own
+  verification, tracked in #13, not automated PRs.
 - `npm start` now runs the standalone server emitted by `next build`, with the static assets copied
   in by a `postbuild` step. `next start` does not support `output: "standalone"`.
 
