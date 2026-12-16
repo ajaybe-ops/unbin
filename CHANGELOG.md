@@ -18,6 +18,8 @@ All notable changes to this project are documented here. The format follows
   verification, tracked in #13, not automated PRs.
 - `npm start` now runs the standalone server emitted by `next build`, with the static assets copied
   in by a `postbuild` step. `next start` does not support `output: "standalone"`.
+- The safety notice moved from the end of `LICENSE` to `NOTICE`, so the MIT licence is plain and
+  machine-detectable.
 
 ## [0.1.0] - 2026-12-16
 

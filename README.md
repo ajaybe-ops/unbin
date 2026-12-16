@@ -110,7 +110,7 @@ The short version:
 - Bypassing an interlock, thermal fuse or earth is refused, with the safe alternative offered.
 - The app has no service-data lookup. When it says "generic", that is literal.
 
-It is guidance, not a warranty. See [`LICENSE`](LICENSE).
+It is guidance, not a warranty. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
 ## Quality
 
@@ -166,5 +166,5 @@ rest of the codebase.
 
 ## Licence
 
-MIT — see [`LICENSE`](LICENSE). The additional notice there is not decorative: repairing
-mains-powered, gas, refrigerant or high-voltage equipment can kill you.
+MIT — see [`LICENSE`](LICENSE). The additional notice in [`NOTICE`](NOTICE) is not decorative:
+repairing mains-powered, gas, refrigerant or high-voltage equipment can kill you.

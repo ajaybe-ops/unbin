@@ -23,7 +23,7 @@ so timelines are honest rather than contractual.
 - The model giving medically, legally or electrically wrong advice. That is a _quality_ bug:
   open a normal issue, ideally with the exact transcript.
 - Damage to an appliance caused by following the app. The app is guidance, not a warranty;
-  see `LICENSE`.
+  see `LICENSE` and `NOTICE`.
 - Anything that requires you to already control the machine or the browser session.
 
 ## Design notes that matter for triage
