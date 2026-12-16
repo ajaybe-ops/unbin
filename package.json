@@ -4,6 +4,14 @@
   "private": true,
   "license": "MIT",
   "description": "A safety-first repair agent. Describe the fault, get one safe step at a time \u2014 fix it, don't bin it.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajaybe-ops/unbin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ajaybe-ops/unbin/issues"
+  },
+  "homepage": "https://github.com/ajaybe-ops/unbin#readme",
   "keywords": [
     "repair",
     "right-to-repair",
