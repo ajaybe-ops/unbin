@@ -59,6 +59,16 @@ so.
 No local toolchain? Open the repo in a Codespace — `.devcontainer` installs the dependencies on
 create, so `npm run dev` is the only command left.
 
+For a production check:
+
+```bash
+npm run build
+npm start            # standalone server on http://localhost:3000
+```
+
+The build emits a standalone server and a `postbuild` step copies the static assets into it, so
+`npm start` serves the same tree the Docker image runs.
+
 For the real agent, copy `.env.example` to `.env.local`:
 
 | Variable             | Purpose                                                                              |

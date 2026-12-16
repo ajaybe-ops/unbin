@@ -25,6 +25,9 @@ ENV NODE_ENV=production \
 
 RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001
 
+# The postbuild script already copies static/ and public/ into the standalone
+# tree; the explicit copies below keep the image self-contained even if that
+# script is ever skipped.
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
