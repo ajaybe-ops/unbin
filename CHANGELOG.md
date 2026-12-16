@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Devcontainer so the app can be opened in a Codespace with no local toolchain.
+- `CODEOWNERS` naming the safety-critical surfaces, and grouped, label-driven release notes.
+
+### Changed
+
+- Dependabot holds back major bumps of `next`, `react`, `vitest`, `eslint` and the Node base image.
+  Those are migrations with their own verification, tracked in #13, not automated PRs.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
