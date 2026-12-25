@@ -62,9 +62,36 @@ describe("<Markdown />", () => {
   });
 
   it("renders tables with a header row", () => {
-    const html = renderToStaticMarkup(<Markdown text={"| A | B |\n| --- | --- |\n| 1 | 2 |"} />);
+    const html = renderToStaticMarkup(<Markdown text={"| A | B |\n| --- | --- |\n| Fuse | 2 |"} />);
     expect(html).toContain("<th>A</th>");
+    expect(html).toContain("<td>Fuse</td>");
+  });
+
+  it("aligns numeric columns and their headings, leaving mixed prose alone", () => {
+    const text = [
+      "| Step | Reading | Result |",
+      "| --- | --- | --- |",
+      "| 1 | 20-30 ohm | 1 |",
+      "| 2 | 4.7 kΩ | 2 flashes |",
+      "| 3 | 230 V | OK |",
+      "| 4 | 230 VAC | OK |",
+      "| 5 | 12 VDC | OK |",
+      "| 6 | 4.7 kΩ | OK |",
+    ].join("\n");
+    const html = renderToStaticMarkup(<Markdown text={text} />);
+    expect(html).toContain('<th class="numeric">Step</th>');
+    expect(html).toContain('<th class="numeric">Reading</th>');
+    expect(html).toContain('<td class="numeric">3</td>');
+    expect(html).toContain('<td class="numeric">20-30 ohm</td>');
+    expect(html).toContain('<td class="numeric">4.7 kΩ</td>');
+    expect(html).toContain('<td class="numeric">230 V</td>');
+    expect(html).toContain("<th>Result</th>");
     expect(html).toContain("<td>1</td>");
+  });
+
+  it("does not infer a numeric column from empty or missing cells", () => {
+    const text = "| A | B |\n| --- | --- |\n| 1 | 2 |\n| | 3 |\n| 4 |";
+    expect(renderToStaticMarkup(<Markdown text={text} />)).not.toContain('class="numeric"');
   });
 
   it("only links http(s) URLs, with safe rel", () => {

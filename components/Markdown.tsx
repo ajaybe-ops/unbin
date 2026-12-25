@@ -178,6 +178,11 @@ function inline(text: string, keyBase: string): ReactNode[] {
   return out;
 }
 
+// Restrict suffixes to measurement units so prose like "2 flashes" stays left-aligned.
+const quantity = String.raw`[+−-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:e[+-]?\d+)?`;
+const unit = String.raw`(?:[pnuµμmkMG]?(?:Ω|ohms?|V(?:AC|DC)?|A|W|F|H|Hz|Wh|Ah|m|g|s|Pa)|°[CF]|%|rpm|psi|bar|lb|in|ft)`;
+const numericCell = new RegExp(`^${quantity}(?:\\s*[-–—]\\s*${quantity})?(?:\\s*${unit})?$`, "iu");
+
 export default function Markdown({ text }: { text: string }) {
   const blocks = parse(text);
 
@@ -231,13 +236,21 @@ export default function Markdown({ text }: { text: string }) {
                 ))}
               </blockquote>
             );
-          case "table":
+          case "table": {
+            const columnClasses = block.head.map((_, column) =>
+              block.rows.length > 0 &&
+              block.rows.every((row) => numericCell.test(row[column] ?? ""))
+                ? "numeric"
+                : undefined,
+            );
             return (
               <table key={key}>
                 <thead>
                   <tr>
                     {block.head.map((cell, j) => (
-                      <th key={`${key}-h${j}`}>{inline(cell, `${key}-h${j}`)}</th>
+                      <th key={`${key}-h${j}`} className={columnClasses[j]}>
+                        {inline(cell, `${key}-h${j}`)}
+                      </th>
                     ))}
                   </tr>
                 </thead>
@@ -245,13 +258,16 @@ export default function Markdown({ text }: { text: string }) {
                   {block.rows.map((row, r) => (
                     <tr key={`${key}-r${r}`}>
                       {row.map((cell, c) => (
-                        <td key={`${key}-r${r}c${c}`}>{inline(cell, `${key}-r${r}c${c}`)}</td>
+                        <td key={`${key}-r${r}c${c}`} className={columnClasses[c]}>
+                          {inline(cell, `${key}-r${r}c${c}`)}
+                        </td>
                       ))}
                     </tr>
                   ))}
                 </tbody>
               </table>
             );
+          }
           case "hr":
             return <hr key={key} />;
           default:
